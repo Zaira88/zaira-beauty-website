@@ -27,7 +27,13 @@ export const metadata: Metadata = {
   // Zeichen, beides von Google gekürzt) und nannte Wolfratshausen nicht,
   // obwohl 1.999 der 2.000 Wolfratshausen-Impressionen genau hier landen.
   title: 'Kosmetikstudio Geretsried & Wolfratshausen | Zaira Beauty',
-  description: 'Dein Kosmetikstudio in Geretsried, nah an Wolfratshausen. Aquafacial, Anti-Aging, Microneedling, Lashlifting und dauerhafte Haarentfernung.',
+  // 03.12.2026: Für "massage geretsried", "bleaching geretsried" und
+  // "kosmetik geretsried" zeigt Google die Startseite schon auf Seite 1,
+  // aber keines der drei Wörter stand im Snippet, deshalb kaum Klicks.
+  // Belegt sind alle drei: Schröpfmassage, Anti-Migräne Massage und
+  // Zahnbleaching stehen in der Preisliste. Der Titel bleibt, er ist erst
+  // seit 30.10. neu. 151 Zeichen.
+  description: 'Kosmetik in Geretsried, nah an Wolfratshausen: Aquafacial, Microneedling, Lashlifting, Haarentfernung, Bleaching und Massage. Schreib mir per WhatsApp.',
   keywords: 'Kosmetikstudio Geretsried, Zaira Beauty, Aquafacial, Lashlifting, Browlifting, Microneedling, Anti-Aging, dauerhafte Haarentfernung, BB-Glow, Zahnbleaching, Gesichtsbehandlung',
   authors: [{ name: 'Zaira Beauty' }],
   // './' = jede Seite zeigt auf sich selbst. Ohne canonical konnte Google
@@ -80,7 +86,12 @@ export default function RootLayout({
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
-    "name": "Zaira Beauty",
+    // Derselbe Name wie im Google-Unternehmensprofil und im Impressum. Name,
+    // Adresse und Telefon sind die Merkmale, über die Google Website und
+    // Profil derselben Firma zuordnet. Die sichtbare Marke bleibt
+    // "Zaira Beauty", beide Formen werden gesucht (SEO-PLAN 5.5).
+    "name": "Zaira Beauty Face",
+    "alternateName": ["Zaira Beauty", "Zaira Beauty Studio"],
     "image": "https://zairabeauty.de/images/logo.webp",
     "@id": "https://zairabeauty.de",
     "url": "https://zairabeauty.de",
