@@ -33,10 +33,14 @@ export interface GoogleRatingData {
   live: boolean
 }
 
-/** Kuratierter Fallback — identisch mit dem bisherigen Stand der Website. */
+/**
+ * Kuratierter Fallback, solange kein API-Key gesetzt ist. Einzige Stelle für
+ * Sterne und Anzahl: Startseite, Detailseiten und Wolfratshausen-Seite lesen
+ * von hier. Stand 03.12.2026 laut Google-Profil: 5,0 bei 112.
+ */
 export const FALLBACK_RATING: GoogleRatingData = {
   rating: 5.0,
-  count: 108,
+  count: 112,
   live: false,
   reviews: [
     {
