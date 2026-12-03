@@ -76,6 +76,16 @@ const nextConfig = {
       },
       // Alte Blog-Schlagwort-Archive, beliebig viele Segmente
       { source: '/tag/:slug*', destination: '/', permanent: true },
+      // Kurzlink für Bewertungen: zairabeauty.de/bewerten öffnet direkt das
+      // Bewertungsformular im Google-Profil. Zaira schickt ihn Kundinnen nach
+      // dem Termin per WhatsApp. Link aus dem Profil („Mehr Rezensionen
+      // erhalten“), geprüft am 03.12.2026. Nicht dauerhaft (307), damit ein
+      // neuer Link von Google ohne Browser-Cache greift.
+      {
+        source: '/bewerten',
+        destination: 'https://g.page/r/CbJ2-pywpOGxEAE/review',
+        permanent: false,
+      },
     ]
   },
 

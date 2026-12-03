@@ -23,6 +23,7 @@ import {
   waHref,
   waTreatmentHref,
 } from '@/data/problems'
+import { FALLBACK_RATING, formatRating } from '@/lib/googleReviews'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -307,8 +308,10 @@ const ProblemPage = ({ problem }: { problem: Problem }) => {
               ))}
             </span>
             <span>
-              <strong className="font-semibold text-ivory">5,0</strong> bei 108
-              Google-Bewertungen
+              <strong className="font-semibold text-ivory">
+                {formatRating(FALLBACK_RATING.rating)}
+              </strong>{' '}
+              bei {FALLBACK_RATING.count} Google-Bewertungen
             </span>
           </a>
           <span className="hidden h-8 w-px bg-ivory/10 sm:block" />

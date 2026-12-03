@@ -2,8 +2,9 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
+import { FALLBACK_RATING } from '@/lib/googleReviews'
 
-const About = ({ reviewCount = 108 }: { reviewCount?: number }) => {
+const About = ({ reviewCount = FALLBACK_RATING.count }: { reviewCount?: number }) => {
   const stats = [
     { number: `${reviewCount}+`, label: 'Top-Bewertungen' },
     { number: '10+', label: 'Zertifikate' },

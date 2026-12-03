@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { ArrowDown, Star } from 'lucide-react'
 import { FaWhatsapp } from 'react-icons/fa'
 import { waHref, CONTACT } from '@/data/problems'
-import { formatRating } from '@/lib/googleReviews'
+import { FALLBACK_RATING, formatRating } from '@/lib/googleReviews'
 import Butterflies from '@/components/Butterflies'
 
 /**
@@ -117,7 +117,13 @@ const useNurImBild = (aktiv: boolean) => {
   return ref
 }
 
-const Hero = ({ rating = 5, count = 108 }: { rating?: number; count?: number }) => {
+const Hero = ({
+  rating = FALLBACK_RATING.rating,
+  count = FALLBACK_RATING.count,
+}: {
+  rating?: number
+  count?: number
+}) => {
   const lage = useVideoLage()
   const videoRef = useNurImBild(!!lage && !lage.reduziert)
 
